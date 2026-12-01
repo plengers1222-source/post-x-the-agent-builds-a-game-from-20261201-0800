@@ -32,13 +32,21 @@ function main() {
     process.exit(1);
   }
 
-  if (
-    typeof data.url !== 'string' ||
-    (!data.url.startsWith('https://x.com/') && !data.url.startsWith('https://twitter.com/'))
-  ) {
+  if (typeof data.url !== 'string') {
+    console.error('Error: POST.json must contain a "url" string.');
+    process.exit(1);
+  }
+
+  const urlRegex = /^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/[0-9]+$/;
+  if (!urlRegex.test(data.url)) {
     console.error(
-      'Error: POST.json must contain a "url" string starting with https://x.com/ or https://twitter.com/.'
+      'Error: POST.json "url" must match pattern ^https://x\\.com/[A-Za-z0-9_]+/status/[0-9]+$.'
     );
+    process.exit(1);
+  }
+
+  if (data.url === 'https://x.com/oncoms2/status/0') {
+    console.error('Error: POST.json "url" cannot be the placeholder https://x.com/oncoms2/status/0.');
     process.exit(1);
   }
 

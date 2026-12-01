@@ -40,3 +40,7 @@ MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 ---
 
 [make.fun](https://make.fun/?ref=d5ttfqve)
+
+## The post
+
+The video post is live on X: https://x.com/oncoms2/status/2127686486736949642
